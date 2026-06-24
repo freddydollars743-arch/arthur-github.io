@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <title>Horeb TV - Quiz Biblique</title>
+    <style>
+      /* Configuration globale de la page */
+      body {
+          background-color: white;
+          font-family: 'Arial Black', Gadget, sans-serif;
+          color: black;
+          font-weight: bold;
+          padding: 40px;
+          margin: 0;
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          position: relative;
+      }
+      
+      /* Le logo en IMMENSE filigrane d'arrière-plan */
+      .filigrane-container {
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 85%;
+          max-width: 900px;
+          opacity: 0.08; /* Légèrement plus doux pour ne pas gêner le jeu */
+          z-index: 1;
+          pointer-events: none;
+      }
+
+      /* Conteneur principal */
+      .contenu-principal {
+          position: relative;
+          z-index: 2;
+          max-width: 900px;
+          width: 100%;
+          text-align: justify;
+      }
+
+      #monPara {
+          font-size: 24px;
+          line-height: 1.8;
+          margin-bottom: 40px;
+      }
+
+      .maj-or {
+          font-family: 'Times New Roman', Times, serif !important;
+          color: #D4AF37;
+          font-weight: bold;
+      }
+
+      .texte-rouge {
+          color: red !important;
+      }
+      
+      .boutons-zone {
+          text-align: center;
+          margin-bottom: 50px;
+      }
+
+      /* --- STYLE DE L'ACTIVITÉ BIBLIQUE (QUIZ) --- */
+      .quiz-container {
+          background-color: rgba(255, 255, 255, 0.95);
+          border: 4px solid black;
+          border-radius: 15px;
+          padding: 30px;
+          margin-top: 20px;
+          box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+      }
+
+      .quiz-titre {
+          font-family: 'Times New Roman', Times, serif;
+          color: #D4AF37;
+          font-size: 32px;
+          text-align: center;
+          margin-top: 0;
+          border-bottom: 3px solid black;
+          padding-bottom: 10px;
+      }
+
+      .question-texte {
+          font-size: 22px;
+          margin-bottom: 20px;
+          color: #333;
+      }
+
+      .options-liste {
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+      }
+
+      /* Boutons pour les réponses */
+      .btn-option {
+          font-family: 'Arial', sans-serif;
+          font-weight: bold;
+          font-size: 18px;
+          padding: 15px;
+          text-align: left;
+          background-color: #f9f9f9;
+          border: 2px solid black;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: background 0.2s;
+      }
+
+      .btn-option:hover {
+          background-color: #f0f0f0;
+      }
+
+      /* Zone d'explication et édification */
+      .zone-explication {
+          margin-top: 25px;
+          padding: 20px;
+          border-radius: 8px;
+          display: none; /* Caché au début */
+          font-size: 18px;
+          line-height: 1.6;
+      }
+
+      .verset-decor {
+          font-family: 'Times New Roman', Times, serif;
+          font-style: italic;
+          color: #D4AF37;
+          font-size: 20px;
+          display: block;
+          margin-top: 10px;
+          font-weight: bold;
+      }
+
+      /* Boutons classiques de la page */
+      .btn-controle {
+          font-family: 'Arial', sans-serif;
+          font-weight: bold;
+          padding: 12px 25px;
+          font-size: 16px;
+          margin: 5px;
+          cursor: pointer;
+          border-radius: 5px;
+          border: 2px solid black;
+          background-color: white;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- LE LOGO EN FILIGRANE -->
+    <img class="filigrane-container" src="https://unsplash.com" alt="Filigrane Horeb TV">
+
+    <div class="contenu-principal">
+      
+      <!-- Votre présentation historique -->
+      <p id="monPara">
+        <span class="maj-or">Bienvenue</span> sur la page d'<span class="maj-or">Horeb TV</span>, 
+        <span class="maj-or">Jésus-Christ</span> chez vous ! Vous pouvez retrouver la chaîne sur 
+        <span class="maj-or">CREOLINK</span>, <span class="maj-or">CANAL 410</span>. Nous avons des jours de réunion durant la semaine comme : le 
+        <span class="maj-or">Mercredi</span>, <span class="maj-or">Vendredi</span> et 
+        <span class="maj-or">Dimanche</span>. Nous avons des émissions telles que "
+        <span class="maj-or">Fraîche Rosée</span>" tous les matins à 
+        <span class="maj-or">6:00 AM</span>. Surtout, ne ratez pas cette émission qui bénit, qui restaure et qui délivre.
+      </p>
+      
+      <div class="boutons-zone">
+        <button class="btn-controle" onclick="foncNoir()">Texte Noir</button>
+        <button class="btn-controle" onclick="foncRouge()">Texte Rouge</button>
+      </div>
+
+      <!-- --- ZONE DE L'ACTIVITÉ BIBLIQUE --- -->
+      <div class="quiz-container">
+        <h2 class="quiz-titre">🎯 L'Édification Biblique du Jour</h2>
+        
+        <div class="question-texte" id="questionChamp">
+          Chargement de la question...
+        </div>
+        
+        <div class="options-liste" id="optionsChamp">
+          <!-- Les boutons de réponses s'insèrent ici grâce à JavaScript -->
+        </div>
+
+        <!-- Fenêtre d'explication avec le verset -->
+        <div id="explicationChamp" class="zone-explication"></div>
+      </div>
+
+    </div>
+
+    <script>
+      // Fonctions pour la couleur du texte de présentation
+      var monPara = document.getElementById("monPara");
+      function foncNoir() { monPara.classList.remove("texte-rouge"); }
+      function foncRouge() { monPara.classList.add("texte-rouge"); }
+
+      // --- LOGIQUE DE L'ACTIVITÉ BIBLIQUE ---
+      
+      // La question stockée dans l'application (Sujet : La foi et l'écoute)
+      const questionDuJour = {
+          question: "Selon l'Épître aux Romains, d'où vient la foi ?",
+          options: [
+              "Des bonnes actions accomplies",
+              "De ce qu'on entend, et ce qu'on entend vient de la parole de Christ",
+              "De la sagesse et de l'intelligence humaine",
+              "Uniquement des miracles visibles"
+          ],
+          reponseCorrecte: 1, // La deuxième option est la bonne
+          explication: "Félicitations ! C'est une excellente réponse. La foi grandit lorsque nous nous nourrissons quotidiennement des Écritures Sainte et de la voix de Dieu.",
+          verset: "« Ainsi la foi vient de ce qu'on entend, et ce qu'on entend vient de la parole de Christ. » — Romains 10:17"
+      };
+
+      // Fonction pour afficher la question sur la page
+      function chargerActivite() {
+          const champQuestion = document.getElementById("questionChamp");
+          const champOptions = document.getElementById("optionsChamp");
+          
+          champQuestion.innerHTML = questionDuJour.question;
+          champOptions.innerHTML = ""; // On nettoie
+
+          // Générer les boutons pour chaque choix possible
+          questionDuJour.options.forEach((option, index) => {
+              const bouton = document.createElement("button");
+              bouton.className = "btn-option";
+              bouton.innerText = option;
+              // On associe un clic à la vérification
+              bouton.onclick = () => verifierReponse(index);
+              champOptions.appendChild(bouton);
+          });
+      }
+
+      // Fonction pour valider le choix du lecteur
+      function verifierReponse(indexChoisi) {
+          const zoneExplication = document.getElementById("explicationChamp");
+          const tousLesBoutons = document.querySelectorAll(".btn-option");
+
+          // Désactiver tous les boutons après le clic pour bloquer le jeu
+          tousLesBoutons.forEach(btn => btn.disabled = true);
+
+          zoneExplication.style.display = "block";
+
+          if (indexChoisi === questionDuJour.reponseCorrecte) {
+              // Bonne réponse : Vert
+              zoneExplication.style.backgroundColor = "#e2f0d9";
+              zoneExplication.style.border = "3px solid green";
+              zoneExplication.style.color = "green";
+              zoneExplication.innerHTML = `<strong>Correct !</strong><br>${questionDuJour.explication}<span class="verset-decor">${questionDuJour.verset}</span>`;
+          } else {
+              // Mauvaise réponse : Rouge
+              zoneExplication.style.backgroundColor = "#fce4d6";
+              zoneExplication.style.border = "3px solid red";
+              zoneExplication.style.color = "red";
+              zoneExplication.innerHTML = `<strong>Ce n'est pas tout à fait ça !</strong><br>La bonne réponse était : <em>"${questionDuJour.options[questionDuJour.reponseCorrecte]}"</em>.<br><br>Lisons la Parole pour comprendre :<span class="verset-decor">${questionDuJour.verset}</span>`;
+          }
+      }
+
+      // Lancement automatique du quiz au chargement de la page
+      chargerActivite();
+    </script>
+  </body>
+</html>
+      
