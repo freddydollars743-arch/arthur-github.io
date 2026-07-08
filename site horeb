@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINTERE - Accueil & Jeu Biblique Évolutif</title>
+    <style>
+        /* Styles généraux */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+
+        /* En-tête / Navigation */
+        header {
+            background-color: #0d233a; /* Bleu marine */
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+            color: #dfb76c; /* Doré */
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 5px 0 0 0;
+            font-style: italic;
+            font-size: 14px;
+            color: #e0e0e0;
+        }
+
+        /* Section Bannière de bienvenue */
+        .hero {
+            background-color: #1a365d;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        /* Sections de contenu */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-top: 4px solid #dfb76c;
+        }
+
+        .card h3 {
+            color: #0d233a;
+            margin-top: 0;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+            list-style-type: square;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        /* RUBRIQUE INSCRIPTION */
+        .rubrique-inscription {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #dfb76c;
+            margin-top: 40px;
+        }
+
+        .rubrique-inscription h2 {
+            color: #0d233a;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #1a365d;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .btn-start {
+            background-color: #0d233a;
+            color: white;
+            border: none;
+            width: 100%;
+            max-width: 500px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto 10px auto;
+        }
+
+        /* SECTION JEU BIBLIQUE */
+        .quiz-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            border-top: 5px solid #1a365d;
+            margin-top: 40px;
+        }
+
+        .quiz-section h2 {
+            color: #0d233a;
+            margin-top: 0;
+            text-align: center;
+            border-bottom: 2px solid #dfb76c;
+            padding-bottom: 10px;
+        }
+
+        .vague-titre {
+            background-color: #0d233a;
+            color: #dfb76c;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .question-box {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #fcfcfc;
+            border-left: 4px solid #dfb76c;
+            border-radius: 4px;
+        }
+
+        .question-text {
+            font-weight: bold;
+            font-size: 18px;
+            color: #1a365d;
+            margin-bottom: 12px;
+        }
+
+        .btn-reponse {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: #f0f4f8;
+            border: 1px solid #d2d6dc;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-reponse:hover {
+            background: #e2e8f0;
+        }
+
+        /* Bouton pour passer à la vague suivante */
+        .btn-suivant {
+            background-color: #dfb76c;
+            color: #0d233a;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-suivant:hover {
+            background-color: #cf9f4c;
+        }
+
+        /* Dissimulation par défaut de la vague 2 */
+        #vague2, #btn-declenche-vague2 {
+            display: none;
+        }
+
+        footer {
+            background-color: #0d233a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- En-tête du site -->
+    <header>
+        <h1>MINTERE</h1>
+        <p>Mission International d'Evengelisation et de Réveil</p>
+    </header>
+
+    <!-- Section de Bienvenue -->
+    <section class="hero">
+        <h2>Bienvenue à l'Église Mère</h2>
+        <p>Un lieu de prière, de réveil spirituel et de communion fraternelle à Yaoundé.</p>
+    </section>
+
+    <!-- Contenu Principal -->
+    <div class="container">
+        <div class="grid">
+            
+            <!-- Bloc Horaires des Cultes -->
+            <div class="card">
+                <h3>Nos Programmes de Cultes</h3>
+                <ul>
+                    <li><strong>Mercredi :</strong> 17h00</li>
+                    <li><strong>Vendredi :</strong> 17h00</li>
+                    <li><strong>Dimanche :</strong> 09h00</li>
+                </ul>
+            </div>
+
+            <!-- Bloc Localisation -->
+            <div class="card">
+                <h3>Où nous trouver ?</h3>
+                <p><strong>Adresse :</strong> Yaoundé, Cameroun.</p>
+                <p>Situé après la station Blessing (en venant de Sous Manguier) et avant la station venant de Nkoabang.</p>
+                <p><em>Repère : Repérez la grande plaque de l'église à l'entrée.</em></p>
+            </div>
+
+        </div>
+
+        <!-- RUBRIQUE INSCRIPTION -->
+        <div class="rubrique-inscription">
+            <h2>Espace de Communion Spirituelle</h2>
+            <p style="text-align: center; color: #555;">Laissez-nous vos coordonnées pour rester en contact.</p>
+            <form onsubmit="alert('🙏 Merci, vos informations ont bien été reçues !'); return false;">
+                <div class="form-group">
+                    <label>Nom :</label>
+                    <input type="text" placeholder="Ex: Ndzana" required>
+                </div>
+                <div class="form-group">
+                    <label>Prénom :</label>
+                    <input type="text" placeholder="Ex: Jean" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone ou Email :</label>
+                    <input type="text" placeholder="Ex: 6xx xx xx xx" required>
+                </div>
+                <button type="submit" class="btn-start">Envoyer mes informations</button>
+            </form>
+        </div>
+
+        <!-- ZONE DU JEU BIBLIQUE ÉVOLUTIF -->
+        <div class="quiz-section" id="espace-jeu">
+            <h2>Jeu d'Édification Biblique</h2>
+            
+            <!-- --- BLOC VAGUE 1 --- -->
+            <div id="vague1">
+                <div class="vague-titre">Niveau 1 : Les Commencements</div>
+                
+                <div class="question-box">
+                    <p class="question-text">1. Quel homme a construit l'arche pour échapper au déluge ?</p>
+                    <button class="btn-reponse" onclick="alert('⏳ Moïse a reçu la Loi, mais ce n\'est pas lui pour l\'arche.')">A) Moïse</button>
+                    <button class="btn-reponse" onclick="alert('🎉 C\'est bien Noé ! (Genèse 6). Vous débloquez la suite de la question.'); document.getElementById('btn-declenche-vague2').style.display='block';">B) Noé</button>
+                    <button class="btn-reponse" onclick="alert('⏳ Abraham est le père de la foi, mais l\'arche était avant lui.')">C) Abraham</button>
+                </div>
+            </div>
+
+            <!-- BOUTON TRANSITION (S'affiche uniquement quand l'utilisateur trouve Noé) -->
+            <button id="btn-declenche-vague2" class="btn-suivant" onclick="passerALaVagueDeux()">Passer à la Vague 2 ➔</button>
+
+            <!-- --- BLOC VAGUE 2 (Masqué au début) --- -->
+            <div id="vague2">
+                <div class="vague-titre">Niveau 2 : Les Évangiles</div>
+                
+                <div class="question-box">
+                    <p class="question-text">2. Quel est le premier livre du Nouveau Testament ?</p>
